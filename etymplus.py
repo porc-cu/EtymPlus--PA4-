@@ -37,7 +37,7 @@ elif word != '':
 
     st.subheader(f"Looking up: '{cleanword.title()}'...")
 
-    st.write("If you encounter a google.genai server error below, please wait a moment then refresh the page to try again.")
+    st.write("If you encounter a google.genai server error below, please wait a moment, then refresh the page to try again.")
 
     for prompt, columns in zip(prompt_list, column_list):
         response = client.models.generate_content(model=MODEL, contents=prompt, config=types.GenerateContentConfig(response_mime_type="application/json"))
