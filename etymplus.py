@@ -49,7 +49,7 @@ elif word != '':
 
         st.dataframe(df)
 
-    funresp = client.models.generate_content(model=MODEL, contents=f"Return a fun fact related to the word '{cleanword}'.", onfig=types.GenerateContentConfig(response_mime_type="text/plain"))
+    funresp = client.models.generate_content(model=MODEL, contents=f"Return a fun fact related to the word '{cleanword}'.", config=types.GenerateContentConfig(response_mime_type="text/plain"))
     
     st.subheader("Did you know?")
     st.write(funresp)
