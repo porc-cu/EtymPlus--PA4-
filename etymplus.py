@@ -5,8 +5,7 @@ from google import genai
 from google.genai import types
 
 MODEL = "gemini-3.5-flash-lite"
-st.secrets["API_KEY"]
-client = genai.Client(api_key=API_KEY)
+client = genai.Client(api_key=st.secrets["API_KEY"])
 
 example_json1 = "{'Word Class': 'PART OF SPEECH OF WORD, SUCH AS Noun, Adjective, Verb', 'Definition': 'MEANING OF WORD', 'Example': 'THE WORD USED IN A SENTENCE, WITH THE WORD ITSELF SURROUNDED BY ASTERISKS LIKE *THIS*'}"
 example_json2 = "{'Inflection': 'A DERIVED/INFLECTED FORM OF THE INPUT WORD', 'Word Class': 'WORD CLASS OF THE INFLECTED WORD, SUCH AS Noun, Adjective, Verb', 'Definition': 'DEFINITION OF THE INFLECTED WORD'}"
