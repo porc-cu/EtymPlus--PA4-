@@ -7,9 +7,8 @@ from google.genai import types
 MODEL = "gemini-3.5-flash-lite"
 client = genai.Client(api_key=st.secrets["API_KEY"])
 
-container = st.container(horizontal_alignment="right")
-container.write("for Basic Prog NLP")
-container.write("Porawira Chokkhanchitchai (6840134222)")
+st.write("Porawira Chokkhanchitchai (6840134222)", text_alignment="right")
+st.write("for Basic Prog NLP", text_alignment="right")
 
 example_json1 = "{'Word Class': 'PART OF SPEECH OF WORD, SUCH AS Noun, Adjective, Verb', 'Definition': 'MEANING OF WORD', 'Example': 'THE WORD USED IN A SENTENCE, WITH THE WORD ITSELF SURROUNDED BY ASTERISKS LIKE *THIS*'}"
 example_json2 = "{'Inflection': 'A DERIVED/INFLECTED FORM OF THE INPUT WORD', 'Word Class': 'WORD CLASS OF THE INFLECTED WORD, SUCH AS Noun, Adjective, Verb', 'Definition': 'DEFINITION OF THE INFLECTED WORD'}"
