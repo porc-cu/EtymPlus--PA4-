@@ -21,7 +21,7 @@ cleanword = word.lower().strip()
 
 prompt1 = f"Return the word class(s), definition(s) and usage example(s) of the input word '{cleanword}' in JSON format, grouped by each definition. The keys for each category inside each definition are exactly 'Word class', 'Definition' and 'Example'. A single definition should look something like this: {example_json1}. If there are many definitions, please put them into lists sorted by the most common usage of the word."
 prompt2 = f"Return derivational and inflectional variations of the input word '{cleanword}' in JSON format as well as its word class and meaning. Do not include the input word itself without any changes. The keys for each category should be exactly 'Inflection', 'Word Class' and 'Definition'. Here is an example: {example_json2} Try to organize the answers in lists while keeping words of the same word class close together in the rows."
-prompt3 = f"Trace the etymological roots of the input word '{cleanword}' and return the root word(s), year(s), language(s) of origin and definition(s) (of the root word(s)) in JSON format. The keys for each category are exactly 'Root', 'Year', 'Origin' and 'Definition'. Here is an example: {example_json3}. If you have multiple answers, organize them in a list by year (descending) starting from the root word closest to present day usage."
+prompt3 = f"Trace the etymological roots of the input word '{cleanword}' and return the root word(s), year(s), language(s) of origin and definition(s) (of the root word(s)) in JSON format. The keys for each category are exactly 'Root', 'Year', 'Origin' and 'Definition'. Here is an example: {example_json3}. Organize the root words in a list by the year key (descending)."
 
 prompt_list = [prompt1, prompt2, prompt3]
 
@@ -46,11 +46,8 @@ elif word != '':
             ans = [ans]
         df = pd.DataFrame(ans, columns=columns)
         df.index = range(1, len(df) + 1)
-
-        if prompt != prompt1:
-            st.dataframe(df.to_string(index=False))
-        else:
-            st.dataframe(df)
+        
+        st.dataframe(df)
 
     funresp = client.models.generate_content(model=MODEL, contents=f"Return a fun fact related to the word '{cleanword}'.", config=types.GenerateContentConfig(response_mime_type="text/plain"))
     
