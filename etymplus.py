@@ -47,8 +47,12 @@ elif word != '':
 
         st.dataframe(df)
 
-    funresp = client.models.generate_content(model=MODEL, contents=f"Return a fun fact about the word '{cleanword}'.", config=types.GenerateContentConfig(system_instruction="Say the fun fact in a simple (but not condescending) way to understand."))
+    funresp = client.models.generate_content(model=MODEL, contents=f"Return a fun fact related to the word '{cleanword}'.", onfig=types.GenerateContentConfig(response_mime_type="text/plain"))
     
     st.subheader("Did you know?")
     st.write(funresp)
+
+container = st.container(horizontal_alignment="right")
+container.write("for Basic Prog NLP")
+container.write("Porawira Chokkhanchitchai (6840134222)")
 
