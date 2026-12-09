@@ -10,8 +10,8 @@ client = genai.Client(api_key=st.secrets["API_KEY"])
 st.write("Porawira Chokkhanchitchai (6840134222)")
 st.write("for Basic Prog NLP")
 
-example_json1 = "{'Word Class': 'PART OF SPEECH OF WORD, SUCH AS Noun, Adjective, Verb', 'Definition': 'MEANING OF WORD', 'Example': 'THE WORD USED IN A SENTENCE, WITH THE WORD ITSELF SURROUNDED BY ASTERISKS LIKE *THIS*'}"
-example_json2 = "{'Inflection': 'A DERIVED/INFLECTED FORM OF THE INPUT WORD', 'Word Class': 'WORD CLASS OF THE INFLECTED WORD, SUCH AS Noun, Adjective, Verb', 'Definition': 'DEFINITION OF THE INFLECTED WORD'}"
+example_json1 = "{'Word Class': 'PART OF SPEECH OF WORD, SUCH AS Noun, Adjective, Verb, Adverb', 'Definition': 'MEANING OF WORD', 'Example': 'THE WORD USED IN A SENTENCE, WITH THE WORD ITSELF SURROUNDED BY ASTERISKS LIKE *THIS*'}"
+example_json2 = "{'Inflection': 'A DERIVED/INFLECTED FORM OF THE INPUT WORD', 'Word Class': 'WORD CLASS OF THE INFLECTED WORD, SUCH AS Noun, Adjective, Verb, Adverb', 'Definition': 'DEFINITION OF THE INFLECTED WORD'}"
 example_json3 = "{'Root': 'A ROOT WORD OF THE INPUT WORD', 'Year': 'APPROXIMATE YEAR THE WORD WAS USED (GREGORIAN)', 'Origin': 'LANGUAGE WHICH THE WORD COMES FROM, SUCH AS LATIN, GREEK, ETC.', 'Definition': 'DEFINITION OF THE WORD DURING THE AFOREMENTIONED YEAR'}"
 
 st.title("Welcome to EtymPlus!")
@@ -47,7 +47,10 @@ elif word != '':
         df = pd.DataFrame(ans, columns=columns)
         df.index = range(1, len(df) + 1)
 
-        st.dataframe(df)
+        if prompt != prompt1:
+            st.dataframe(df.to_string(index=False))
+        else:
+            st.dataframe(df)
 
     funresp = client.models.generate_content(model=MODEL, contents=f"Return a fun fact related to the word '{cleanword}'.", config=types.GenerateContentConfig(response_mime_type="text/plain"))
     
