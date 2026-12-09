@@ -29,13 +29,13 @@ column3 = ["Root", "Year", "Origin", "Definition"]
 column_list = [column1, column2, column3]
 
 if " " in word:
-    st.write("Please only enter *one* word! (EtymPlus may not work as expected with compounds.)")
-    
+    st.write("Error: Please only enter *one* word! (EtymPlus may not work as expected with compounds.)")
+
 elif word != '':
 
     st.subheader(f"Looking up: '{cleanword.title()}'...")
 
-    st.write("This may take a while. If you encounter a google.genai error, please wait a moment, then refresh the page to try again.")
+    st.write("If you encounter a google.genai error, please wait a moment, then refresh the page to try again.")
 
     for prompt, columns in zip(prompt_list, column_list):
         response = client.models.generate_content(model=MODEL, contents=prompt, config=types.GenerateContentConfig(response_mime_type="application/json"))
