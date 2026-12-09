@@ -5,6 +5,7 @@ from google import genai
 from google.genai import types
 
 MODEL = "gemini-3.5-flash-lite"
+st.secrets["API_KEY"]
 client = genai.Client(api_key=API_KEY)
 
 example_json1 = "{'Word Class': 'PART OF SPEECH OF WORD, SUCH AS Noun, Adjective, Verb', 'Definition': 'MEANING OF WORD', 'Example': 'THE WORD USED IN A SENTENCE, WITH THE WORD ITSELF SURROUNDED BY ASTERISKS LIKE *THIS*'}"
